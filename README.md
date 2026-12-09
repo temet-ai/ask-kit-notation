@@ -21,4 +21,4 @@ Files: `ask-kit.toml` (manifest), `notation.mjs` (lint, translate, roundtrip, ch
 from the shell), `prompts/` (translate and compare, also used word for word by the experiment-5 driver), `scripts/`,
 `bench/questions.json`, `test/` (`node --test test/`).
 
-Install on this machine: `ask-kit kit link /path/to/ask-kit-notation`.
+Install on this machine: `ask-kit kit link /path/to/neuralese-research/kit/ask-kit-notation` (the kit lives in the neuralese-research repository; `/path/to/ask-kit-notation` links to it).
