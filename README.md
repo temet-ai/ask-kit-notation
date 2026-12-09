@@ -122,12 +122,14 @@ rewrite.
 
 ### What was not re-measured
 
-The round trip's code and prompts are unchanged. The codebook it gives the translator grew from 10,770 (v19) to 11,749
+The round trip's code and prompts are unchanged. The codebook it gives the translator grew from 10,770 (v19) to 11,908
 characters: v20 gives `chg` one meaning (a site the change forces an edit at, which the sender read) and makes `@path` a
 reference a reader resolves from the file's top; v21 makes a `chg` line name its change (`add`, `remove`, `rename`,
-`change`) and gives `!` a scope, from the language audit (`research/notation_language_audit.md`). The readability
-section is unchanged word for word. The checks above are tools in this kit, not rules of the language. The round trip's
-fidelity on v21 was not re-measured, since that takes model calls and this work ran none.
+`change`), gives `!` a scope, and makes `>` only compare (`first:a,b,c` for the first that applies), from the language
+audit (`research/notation_language_audit.md`). The readability section changed once, for `>`. The checks above are tools in this kit, not rules of the language. On the six real messages
+of the v19 run, rewritten with v21 by the same script, the round trip read back 0.86 to 1.0 (four at 1.0), all six past
+the bar with no contradiction, against 0.97 to 1.0 under v19; none of them used a form v20 or v21 changed
+(`results/notation-v21/`).
 
 ## Files
 
