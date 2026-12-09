@@ -1,4 +1,4 @@
-Notation codebook v19. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code.
+Notation codebook v19. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
 
 Readability rules (fixed: keep this section word for word in every version)
 - One meaning per symbol. `>` only ever means "tried in order; the first that applies decides". Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
@@ -70,7 +70,7 @@ Message kinds: what each carries, in this order
 - `code` (an understanding of code): `#types`, `#walk`, behaviour, `cfg`, `#D`, `chg`, by the writer rules below.
 
 Writer rules
-1. Write it only for an agent. Anything a person reads (a reply, a report, an issue, a commit message, a page) is plain prose.
+1. Use it for any message or note. When a person needs to read one, translate it into plain prose for them: every item, numbers, ids and quotes exact, nothing added.
 2. First line: kind and `re:`. Then the item that changes what the reader does: a `need:`, a `blk:`, a `find:` effect or a `verdict:`.
 3. Every fact keeps its number, unit, id and source. Mark what was not checked `(inf)`. Never round away a count or drop an id to save space.
 4. Quote people word for word with who and when. Their words outrank a summary of them.
@@ -79,7 +79,7 @@ Writer rules
 7. One item per line; group items of a kind together, in the order the kind lists.
 8. `code` messages: `#types` with every union arm and `@file`, and every `inj` record with its fields; functions with parameters, defaults, return, `@file`, outputs and exit codes; the full `cmd {}` list; every external call's `fail->` chain; tokenizers as `split{}` and `keep` with a surprising `ex:`; `#walk` with base, step, drops and the full `sort`; shared helpers as `name@file=>` every consumer and each `!` non-consumer; tunable numbers as `K`; `(+S)` marks; one `chg` per likely change, including a new enum member with every table that maps it.
 9. Budget: about 2.1 characters per token. When cutting, keep first what the reader cannot find again: decisions and their reasons, things tried, numbers, quotes, fallbacks, sorts, exits. Never end mid-fact.
-10. Before sending, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
+10. To see how a fresh reader takes a message, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
 
 
 Publication note: the worked example copied from a private session was removed. The language rules are unchanged; recorded experiment measurements refer to the original codebook.

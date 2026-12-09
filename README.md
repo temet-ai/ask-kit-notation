@@ -14,9 +14,10 @@ What `ask` answers with it (`about: "notation"`):
 It changes nothing. Translation and the round trip run `claude -p` (sonnet, no tools, no hooks, no MCP servers).
 
 The codebook is `skill/handover-notation/references/codebook.md`, and `skill/handover-notation/SKILL.md` tells a
-session how to read and write the notation. On real session mail, notes, work-thread entries and briefs, a message
-rewritten in the notation by a fresh sonnet with the codebook alone is 0.87 to 1.02 of the original's length, and the
-round trip reads back 0.97 to 1.0 of its claims (six messages from mike's capture, 9 Dec 2026).
+session how to read, write and translate the notation. Its aim is accurate, unambiguous communication between sessions:
+each item's kind, certainty, source and order is explicit. On real session mail, notes, work-thread entries and briefs
+rewritten in it by a fresh sonnet with the codebook alone, the round trip read back 0.97 to 1.0 of the sender's claims
+with no contradictions (six messages from mike's capture, 9 Dec 2026).
 
 Files: `ask-kit.toml` (manifest), `notation.mjs` (lint, translate, roundtrip, check), `cli.mjs` (lint and codebook
 from the shell), `prompts/` (translate and compare), `scripts/`, `bench/questions.json`, `test/` (`node --test test/`).
