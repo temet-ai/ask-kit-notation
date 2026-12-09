@@ -1,12 +1,12 @@
 id = "temet.notation"
 name = "notation"
-version = "0.1.0"
+version = "0.2.0"
 min_ask_kit = "0.9.0"
 requires = ["claude"]
-says = "the compact handover notation Claude agents use to pass an understanding of code to each other under a tight token budget (the handover-notation skill's codebook): what a message written in it says, translated into plain English for a person; whether a message is ready to send (code names outside backticks, `>` used for anything but tried-in-order, an arrow standing for a condition, `=` meaning 'is a kind of', and a round trip in which a fresh Claude translates it with the codebook alone and the result is compared with what the sender meant, with each misread fragment); and what a symbol or rule of the codebook means"
-keywords = ["notation", "codebook", "handover notation", "translate (this|the) (handover|message|notation|code)", "decode (this|the) (handover|message)", "round.?trip", "§[A-Za-z]+", "neuralese"]
+says = "the session notation, the compact tagged form Claude sessions and agents use for messages to each other (briefs, mail, handoffs, status, findings, reviews, questions and answers, lessons, notes, descriptions of code; the handover-notation skill's codebook): what a message written in it says, translated into plain English for a person; whether a message is ready to send (code names outside backticks, `>` used for anything but tried-in-order, an arrow standing for a condition, `=` meaning 'is a kind of', and a round trip in which a fresh Claude translates it with the codebook alone and the result is compared with what the sender meant, with each misread fragment); and what a symbol, tag or rule of the codebook means"
+keywords = ["notation", "codebook", "handover notation", "session notation", "translate (this|the) (handover|message|notation|code|brief|mail)", "decode (this|the) (handover|message|brief|mail)", "round.?trip", "§[A-Za-z]+", "neuralese"]
 patterns = ['\b(translate|decode|read)\b.*\b(notation|codebook|handover)\b', '\b(check|lint)\b.*\b(notation|handover message|coded message)\b']
-route_hint = "notation translates or checks a message written in the agents' compact handover notation, and explains the codebook; it does not answer what the code the message describes does (that is code) or what a session wrote (that is mike or sessions)"
+route_hint = "notation translates or checks a message written in the session notation, and explains the codebook; it does not answer what the code the message describes does (that is code) or what a session wrote (that is mike or sessions)"
 cite = "the message fragment, and the codebook rule by its section and wording"
 instructions = "instructions.md"
 scripts = "scripts"

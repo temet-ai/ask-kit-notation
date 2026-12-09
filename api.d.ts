@@ -31,7 +31,7 @@ interface Translation {
 }
 
 interface RoundTrip {
-  /** (same + half of partial) / claims; the experiments' bar is 0.85 */
+  /** (same + half of partial) / claims; the bar is 0.85 */
   fidelity: number;
   /** contradicted claims plus conflicting additions; the bar is at most 1 */
   errors: number;
@@ -51,7 +51,7 @@ declare const notation: {
   codebookPath(): string;
   /** The readability rules a pattern can check. No model call. */
   lint(message: string, opts?: { budget?: number }): Lint;
-  /** A fresh sonnet translates the message into plain English with the codebook alone (the experiments' translator prompt). One model call. */
+  /** A fresh sonnet translates the message into plain English with the codebook alone. One model call. */
   translate(message: string): Translation;
   /** translate(), then a second call compares the translation with what the sender meant. Two model calls. */
   roundtrip(message: string, meaning: string): RoundTrip;

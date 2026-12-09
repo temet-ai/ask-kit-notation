@@ -1,4 +1,4 @@
-Notation codebook v18. Works for any codebase.
+Notation codebook v19. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code.
 
 Readability rules (fixed: keep this section word for word in every version)
 - One meaning per symbol. `>` only ever means "tried in order; the first that applies decides". Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
@@ -6,8 +6,34 @@ Readability rules (fixed: keep this section word for word in every version)
 - An arrow never stands for a condition. A step that happens only when C holds is written `C?A`. A chain `a->b->c` means each step always follows the one before.
 
 Layout
-- `#name` opens a section that runs to the next `#`. `#types` holds shared types, `#walk` how entries are found and ordered, `#D` decisions.
-- `;`, `,` or a newline separates facts. `name: text` means "about name, this holds".
+- A message is lines. A line that starts with a tag and a colon (`done:`, `Q:`) is one item of that kind; the tags are below. A tag alone on its line (`rule:`) heads a block: each line under it, up to the next tag, is one item of that kind.
+- `#name` at the start of a line opens a section that runs to the next such line. A `#` inside a line, after a repository name (`mike#704`) or alone before digits (`#704`), is an issue or pull request number, never a section.
+- `;` or `,` separates facts within an item. `name: text` inside an item means "about name, this holds".
+- The first line says what the message is: its kind, and its subject after `re:`. `status re:mike#704`. Kinds: `status`, `brief`, `handoff`, `find`, `review`, `ask`, `answer`, `decide`, `lesson`, `note`, `code`.
+
+Item tags
+- `goal:` the end state wanted, as something a reader can observe. `done-when:` the check that shows it.
+- `scope:` what is in. `out:` what is left out on purpose. `rule:` a constraint the reader must keep.
+- `done:` finished and checked. `doing:` under way now. `next:` the reader's next step, in order. `left:` not done and not started.
+- `blk:` blocked, and on what. `need:WHO ACTION` something only WHO can do, such as `need:the operator approve deploy to mac`.
+- `Q:` a question for the reader. `A:` an answer; `A re:<id>` answers the message or question with that id.
+- `D:` a decision taken. `why:` its reason. `alt:X !because Y` the option it beat and why that lost. `rec:` a recommendation the reader decides on.
+- `find:` a fault or fact found. Its first words say the effect in practice, then the cause. `fix:` the change that removes it.
+- `risk:` what could go wrong. `ev:` the evidence: a count, a measure or a quote, with where it came from.
+- `f[block|fix|note]:` one review finding at that grade. `verdict:PASS|REVISE` a review's result.
+- `when:` the situation a lesson is for, then `do:` and `!do:` what to do and not do in it.
+- `ctx:` what the reader needs to have open or know: repository, branch, worktree, folder, session, machine.
+- `read:` what to read before starting, in that order.
+- `1.` `2.` `3.` at the start of lines: steps to do in that order, each after the one before. A step's own conditions are written `C?A`.
+- `own:WHO what` who owns a piece of work or code; the reader leaves it alone. `order:a,b,c` the order things happen or land in.
+- `report:` what to send back, to whom, where and when.
+- `by:` a deadline, in SAST. `tried:` what was tried and its result.
+
+Certainty and sources
+- A fact with no mark was checked by running or reading it. `(inf)` after a fact: inferred, not checked. `(unk)`: not known.
+- `@path:line` is a place in the repository named in `ctx:`. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
+- `"..."` is quoted word for word. `the operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
+- Times are SAST unless the time ends in `Z`. Dates are `9Dec`. `N/M` is N of M; a number keeps its unit (`$4.47`, `25min`, `6,349 rows`).
 
 Symbols
 - `f(a,b=v)->r`: f takes a and b (default v) and returns r. `{x:T}` record, N number, S string, B bool, `[T]` list, `x?` optional (None means absent or failed), `A|B` union.
@@ -25,22 +51,35 @@ Symbols
 - Placement: `app grp` after the last item of its group, `app end` after everything, `ins ord` sorted in. `keep bytes`: existing text is unchanged byte for byte.
 
 Abbreviations
-- dflt default, err error, `ex N` exit code N, `ex:` example.
+- dflt default, err error, cfg config, impl implementation, PR pull request, wt worktree, `ex N` exit code N, `ex:` example.
 - `(+S)` in code but not in spec. `(-S)` in spec but not in code. `S§n` spec rule n.
-- `why:` reason. `alt:X !because Y`: rejected X and why it lost.
 - `chg X: site:edit,... aff Y`: to make change X, make these edits, with effect Y.
-- `ab=meaning` defines a short form. Code names are copied exactly.
+- `ab=meaning` defines a short form for this message, on its own line before first use. Code names, issue numbers, ids and quotes are copied exactly, never shortened.
+
+Message kinds: what each carries, in this order
+- `status`: `done:`, `doing:`, `blk:`, `need:`, `next:`, `Q:`. Lead with what changed since the reader last heard.
+- `brief` (starting a session or agent on work): `goal:`, `done-when:`, `ctx:`, `read:`, `scope:`, `out:`, `own:`, `rule:`, then the facts it needs (`#code` sections for code), the steps `1.` `2.`, and `report:`. Say what is already ruled out with `tried:`, and who has already approved what with their words.
+- `handoff` (passing unfinished work on): `ctx:`, `done:`, `left:`, `D:` with `why:`, `blk:`, `next:`, `risk:`. Everything the next session would otherwise have to rediscover.
+- `find`: `find:` with its effect first, `ev:`, cause at `@site`, `fix:`, and whether the fix is made.
+- `review`: `verdict:`, then one `f[grade]:` per finding with `@site` and `fix:`.
+- `ask`: `Q:` lines, each answerable on its own, and `ctx:` the reader needs to answer.
+- `answer`: `A re:` and the answer first, then `ev:`.
+- `decide` (a decision that belongs to someone else): `need:WHO decide`, the options as `X|Y`, `rec:` with `why:`, and what happens until they decide.
+- `lesson`: `when:`, `do:`, `!do:`, `why:`, and the quote that prompted it.
+- `note` (kept for oneself or the session's notebook): any tags, shortest form.
+- `code` (an understanding of code): `#types`, `#walk`, behaviour, `cfg`, `#D`, `chg`, by the writer rules below.
 
 Writer rules
-1. `#types`: cross-module types with every union arm and `@file`, and every `inj` record with its fields.
-2. Functions: name, parameters, defaults, return, `@file`, outputs, exit codes. Give the full `cmd {}` list and how its siblings differ.
-3. Every external call (process, file, env) gets its full `fail->` chain.
-4. Tokenizers: `split{}`, `keep`, and an `ex:` with a surprising result.
-5. `#walk`: base, step, drops with reason, the full `sort` form, and whether input order is kept.
-6. Shared helpers: `name@file=>` every consumer and each `!` non-consumer.
-7. Decisions: `why:`, `alt:`, `S§n`.
-8. Tunable numbers as `K`. Mark `(+S)`. Where code and spec differ, give what the code does.
-9. `chg`: one per likely change. Always include one for a new enum member: every table that maps it, with its `@file`, and what silently breaks if one is missed.
-10. Budget: about 2.1 characters per token; aim for 760 to 820 characters. No spaces around `=|&>:`, no articles.
-11. Priority: first what a reader cannot guess (fallbacks, `(+S)`, `inj`, tokenizers, sorts, helper consumers); then signatures, exit codes, decisions and `chg`. Keep unions whole.
-12. Order: `#types`, `#walk`, behaviour, `cfg`, `#D`, `chg`. Never end mid-fact.
+1. Write it only for an agent. Anything a person reads (a reply, a report, an issue, a commit message, a page) is plain prose.
+2. First line: kind and `re:`. Then the item that changes what the reader does: a `need:`, a `blk:`, a `find:` effect or a `verdict:`.
+3. Every fact keeps its number, unit, id and source. Mark what was not checked `(inf)`. Never round away a count or drop an id to save space.
+4. Quote people word for word with who and when. Their words outrank a summary of them.
+5. Write facts, not sentences: no articles, no linking words, no repeated subject, no "the", "which", "so that", "in order to". `x->y` for "x leads to y", `;` between facts, `|` between alternatives. No spaces around `=|&>:`. Several items of one kind go in one block under the tag alone, never with the tag repeated on each line.
+6. Add nothing the source does not say, and leave nothing out. A step, constraint or reason that is not written down is not in the message.
+7. One item per line; group items of a kind together, in the order the kind lists.
+8. `code` messages: `#types` with every union arm and `@file`, and every `inj` record with its fields; functions with parameters, defaults, return, `@file`, outputs and exit codes; the full `cmd {}` list; every external call's `fail->` chain; tokenizers as `split{}` and `keep` with a surprising `ex:`; `#walk` with base, step, drops and the full `sort`; shared helpers as `name@file=>` every consumer and each `!` non-consumer; tunable numbers as `K`; `(+S)` marks; one `chg` per likely change, including a new enum member with every table that maps it.
+9. Budget: about 2.1 characters per token. When cutting, keep first what the reader cannot find again: decisions and their reasons, things tried, numbers, quotes, fallbacks, sorts, exits. Never end mid-fact.
+10. Before sending, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
+
+
+Publication note: the worked example copied from a private session was removed. The language rules are unchanged; recorded experiment measurements refer to the original codebook.

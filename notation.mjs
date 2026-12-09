@@ -1,11 +1,10 @@
-// The notation kit's client: the handover notation's codebook, a check of a message against the
+// The notation kit's client: the session notation's codebook, a check of a message against the
 // codebook's readability rules, a translation into plain English, and a round trip that translates a
 // message with nothing but the codebook and compares the result with what the sender meant.
 //
 // The codebook is read from this kit's handover-notation skill (one source of truth: ~/.claude/skills links to it),
 // at each call.
-// Translation and comparison run headless `claude -p` on sonnet with no tools, no hooks and no MCP,
-// with the prompts the notation experiments measured (notation_experiment.md, 8-9 Dec 2026).
+// Translation and comparison run headless `claude -p` on sonnet with no tools, no hooks and no MCP.
 
 import { readFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -14,8 +13,8 @@ import { join } from "node:path";
 
 const home = (p) => (p?.startsWith("~/") ? join(homedir(), p.slice(2)) : p);
 
-// ---- prompts: the experiments' translator word for word, and a comparison that lists the sender's claims
-// itself. The notation lab reads the same files, so the kit and the experiments send the same text.
+// ---- prompts: a translator that gets only the codebook and the message, and a comparison that lists the
+// sender's claims itself.
 
 const TRANSLATE = readFileSync(new URL("./prompts/translate.txt", import.meta.url), "utf8");
 

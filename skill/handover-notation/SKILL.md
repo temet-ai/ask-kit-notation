@@ -1,33 +1,44 @@
 ---
 name: handover-notation
-description: How to read a message written in the compact handover notation from the notation experiments (sections such as `#types`, `#walk`, `#D`, `chg`; backticked code names joined by `;`, `>`, `->`, `?`), with its codebook. Load it when you meet such a message and need to read it. Do not use it to write handovers: in the experiments plain prose at the same budget handed over more.
+description: Read and write the session notation, a compact, tagged form for messages between Claude sessions and agents (briefs, mail, handoffs, status, findings, reviews, questions and answers, lessons, notes, descriptions of code). A message in it opens with a kind and `re:` (`status re:mike#704`) and its lines start with tags such as `goal:`, `done:`, `need:the operator`, `find:`, `D:`, `Q:`, `#types`, `chg`. Load it to read such a message, or to write a message whose only reader is another agent.
 ---
 
-# Handover notation
+# Session notation
 
-A compact notation that pairs of Claude agents developed in the notation experiments (8-9 Dec 2026) to hand an
-understanding of code to another agent in 400 tokens. Its rules are in `references/codebook.md`. Read the codebook in
-full before reading a message: a symbol means exactly what the codebook says, and `>`, `->`, `?` and `=` each have one
+A message one agent writes for another, in tagged lines. Each line says what kind of item it is (a goal, a step, a
+rule, a finding, a decision, a question, a need), so the reader finds what it must act on without reading prose for
+it. Facts keep every number, id, path and quote; articles and linking words go. The rules are in
+`references/codebook.md`. Read it in full before reading or writing a message: each symbol and tag has exactly one
 meaning there.
 
 ## Reading a message
 
-- Read the codebook, then the message section by section (`#types`, `#walk`, behaviour, `cfg`, `#D` decisions,
-  `chg` change sites).
-- Names in backticks are exact code. Lists after `skips`, `~`, `←`, `sort` and `{...}` command lists are complete.
-- Anything the message does not state is unknown; say so rather than guess.
-- To get a message in plain English without loading the codebook yourself, use `ask` with `about: "notation"`
-  ("translate this message: ..."). It runs the translator the experiments measured: a fresh Claude with the codebook
-  alone, which read messages back with fidelity 0.89 to 0.91.
+- The first line gives the kind (`brief`, `status`, `handoff`, `find`, `review`, `ask`, `answer`, `decide`, `lesson`,
+  `note`, `code`) and the subject after `re:`.
+- A tag alone on its line heads a block; every line under it is an item of that kind until the next tag.
+- `need:WHO` is something only WHO can do. `blk:` is what stops the work. `next:` and `1.` `2.` are steps in order.
+- A fact marked `(inf)` was not checked; `(unk)` is not known; an unmarked fact was checked.
+- Quotes are word for word. Names in backticks are exact code. Anything the message does not state is unknown: say so
+  rather than guess.
+- For a plain-English reading without loading the codebook, use `ask` with `about: "notation"`: "translate this
+  message: ...".
 
-## Do not write handovers in it
+## Writing a message
 
-At the same 400-token budget, across 24 code modules and fresh sender and receiver agents, a receiver answered more
-questions from plain prose (5.81 of 10) than from this notation (4.83), and prose won 18 of 24 items. The notation
-states about 20% more claims per token, but the receiver gets fewer right. Write handovers in plain prose. The
-evidence: `notation_experiment.md` in mike-artifacts, `2026-12-08/research_notes/Neuralese uses for mike/`.
+- Write it only when every reader is an agent: session mail, a brief to a spawned session or subagent, a work-thread
+  handoff, a session note. Anything the operator reads (a reply, a report, an issue, a pull request, a commit message, a page)
+  is plain prose.
+- Open with the kind and `re:`. Put first what changes what the reader does: a `need:`, a `blk:`, a finding's effect,
+  a verdict.
+- Follow the order the codebook gives for the kind. Group items of one kind in one block.
+- Keep every number with its unit, every id, path and line, and every quote with who said it and when. Add nothing the
+  source does not say.
+- Check it before sending: `ask` with `about: "notation"`, "check this message, meaning: <what it should say in plain
+  English>". A fresh Claude translates it with the codebook alone, and every item it misread comes back with the
+  fragment it came from. Fix those and send.
 
-If you do write a message in the notation (for example, to continue the experiments), write a plain-English gloss of
-what it should say and run `ask` with `about: "notation"`: "check this message, meaning: <gloss>". A fresh Claude
-translates it with the codebook alone and every claim it misread comes back with the fragment it came from. Revising
-once from that raised the notation's score in 14 of 24 items.
+## What to expect from it
+
+On session mail, notes, thread entries and briefs, which are already written in terse English, a message in the
+notation is about 0.9 of the prose's length, and a fresh Claude reads back 0.97 to 1.0 of its claims. Its gain is that
+every item is labelled, not that it is short. It is shortest on working notes kept for oneself, about half of prose.

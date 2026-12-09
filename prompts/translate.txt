@@ -1,4 +1,4 @@
-Below are the codebook of a notation and a message written in it. The message hands over an understanding of part of a code repository to another engineer. Translate the message into plain English for an engineer who does not know the notation.
+Below are the codebook of a notation and a message written in it. The message is one agent's message to another: a brief, mail, a note, a status, a handoff, a finding, a review, a question or answer, a lesson, or a description of part of a code repository. Translate the message into plain English for a reader who does not know the notation.
 
 Translate everything the message states and nothing more: no explanation or guesses beyond what it says. Where a part cannot be decoded with the codebook, write [unreadable: <the fragment>] in its place.
 
