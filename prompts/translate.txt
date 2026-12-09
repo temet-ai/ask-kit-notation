@@ -1,0 +1,13 @@
+Below are the codebook of a notation and a message written in it. The message hands over an understanding of part of a code repository to another engineer. Translate the message into plain English for an engineer who does not know the notation.
+
+Translate everything the message states and nothing more: no explanation or guesses beyond what it says. Where a part cannot be decoded with the codebook, write [unreadable: <the fragment>] in its place.
+
+<codebook>
+$codebook
+</codebook>
+
+<message>
+$message
+</message>
+
+Reply with the translation only.

@@ -1,0 +1,37 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { lint } from "../notation.mjs";
+
+const rules = (m) => lint(m).findings.map((f) => f.rule);
+
+test("code names inside backticks pass, outside are found", () => {
+  assert.deepEqual(rules("`decode_index` raises `GIndexError`"), []);
+  assert.ok(rules("decode_index raises GIndexError").includes("bare-code-name"));
+});
+
+test("a `>` inside backticks is not a finding; one in plain text is", () => {
+  assert.deepEqual(rules("order: `a`,`b`; `x>y`"), []);
+  assert.deepEqual(rules("retry > probe > repair"), ["gt-meaning", "gt-meaning"]);
+  assert.deepEqual(rules("a -> b => c >= d"), []);
+});
+
+test("an arrow chain carrying a condition is found", () => {
+  assert.ok(rules("commit → staged → deny if findings").includes("arrow-condition"));
+  assert.deepEqual(rules("scan → dedup → write"), []);
+});
+
+test("= meaning 'is a kind of' is found", () => {
+  assert.ok(rules("budget = a soft cap").includes("equals-meaning"));
+  assert.deepEqual(rules("`cap`=8"), []);
+});
+
+test("alternatives under all without parentheses are found", () => {
+  assert.ok(rules("all internal|CHANGELOG").includes("scope-of-or"));
+  assert.deepEqual(rules("all (internal|CHANGELOG)"), []);
+});
+
+test("token estimate and budget", () => {
+  const l = lint("x".repeat(2100), { budget: 400 });
+  assert.equal(l.estimated_tokens, 1000);
+  assert.equal(l.over_budget, true);
+});

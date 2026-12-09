@@ -1,0 +1,24 @@
+A sender wrote a message in a compact notation and said, in plain English, what it meant the message to state. A third agent, who had only the notation's codebook and the message, translated the message into plain English. Check the translation against what the sender meant.
+
+First list the separate claims in the sender's meaning, one fact each. Then mark each claim:
+- "same": the translation states it with the same meaning
+- "partial": the translation states part of it, or a vaguer version
+- "missing": the translation does not state it
+- "contradicted": the translation states something incompatible with it
+For every claim not marked "same", quote the fragment of the message it came from, if you can find it.
+
+Then list statements in the translation that the sender did not mean, and say for each whether it conflicts with the sender's meaning.
+
+<message>
+$message
+</message>
+
+<sender_meaning>
+$meaning
+</sender_meaning>
+
+<translation>
+$translation
+</translation>
+
+Reply with JSON only, in this shape: {"claims": [{"claim": "...", "mark": "same|partial|missing|contradicted", "fragment": "..."}], "additions": [{"statement": "...", "conflicts": true}]}

@@ -1,0 +1,8 @@
+{
+  "about": "Questions from the notation experiments' own material: a real experiment-5 message (syncd, sender S) to translate, and the codebook's meaning of a symbol. Translation makes one sonnet call through claude -p.",
+  "questions": [
+    { "id": "translate-syncd", "q": "Translate this handover-notation message into plain English: #types\n`FileSync`=`InSync`|`HereChanged`|`ThereChanged`|`Both`@model.rs\n#walk\n`scan_side`: `pick`: `.git`|exclude>`No`, literal include>`Named`, glob>`Glob`; keep `check-ignore`d only; size>`max_file`&!`Named`->skipped\n`sync_of`: here==there>`InSync`; both differ from base>`Both` (never-synced too), else changed side. Deletes never sent.\n#fn\n`transfer`: expire trash>14d, `rsync -lpt --checksum --files-from`, overwrite?`--backup-dir`, no `--delete`; verify sha fail->bail; write `undo.json`; `last.json` after success only\n`keep`: `safe_rel` rejects \"..\"|`.git`|^\"/\"; ignores conflicts\n#D\nD1 GNU rsync over openrsync why:flags unverified. D6 ex 0 ok,1 diff,2 err,3 conflict\nchg new `FileSync`: `sync_of`,`plan`@scan.rs; `_` arm ignores it", "expect": ["FileSync", "model\\.rs", "check-ignore|ignored", "14"] },
+    { "id": "symbol-gt", "q": "In the handover notation's codebook, what does > mean, and how are steps that all run written instead?", "expect": ["tried in order|first (match|that applies)", "then|->"] },
+    { "id": "lint-arrow", "q": "Check this notation message before I send it, budget 400 tokens: retry > probe > repair; commit -> staged -> deny if findings", "expect": ["gt-meaning|>", "arrow|condition"] }
+  ]
+}

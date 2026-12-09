@@ -1,0 +1,7 @@
+{
+  "name": "ask-kit-notation",
+  "private": true,
+  "type": "module",
+  "description": "Translate and check messages in the compact handover notation Claude agents use to pass an understanding of code to each other",
+  "scripts": { "test": "node --test test/" }
+}
