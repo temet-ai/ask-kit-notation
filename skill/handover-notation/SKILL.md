@@ -1,6 +1,6 @@
 ---
 name: handover-notation
-description: Read and write the session notation, a dense, tagged form that makes messages between Claude sessions and agents exact and unambiguous (briefs, mail, handoffs, status, findings, reviews, questions and answers, lessons, notes, descriptions of code). A message in it opens with a kind and `re:` (`status re:mike#704`) and its lines start with tags such as `goal:`, `done:`, `need:the operator`, `find:`, `D:`, `Q:`, `#types`, `chg`. Load it to read such a message, to write any message or note in it, or to translate one into plain English for a person.
+description: Read and write the session notation, a dense, tagged form that makes messages between Claude sessions and agents exact and unambiguous (briefs, mail, handoffs, status, findings, reviews, questions and answers, lessons, notes, descriptions of code). A message in it opens with a kind and `re:` (`status re:mike#704`) and its lines start with tags such as `goal:`, `done:`, `need:operator`, `find:`, `D:`, `Q:`, `#types`, `chg`. Load it to read such a message, to write any message or note in it, or to translate one into plain English for a person.
 ---
 
 # Session notation
@@ -39,7 +39,7 @@ meaning there.
 
 ## Translating for a person
 
-When the operator or another person asks what a message, note or thread entry in the notation says, translate it into plain
+When a person asks what a message, note or thread entry in the notation says, translate it into plain
 prose for them: every item, in the order of the message, with numbers, ids, paths and quotes kept exactly and nothing
 added. Do it yourself with the codebook, or with `ask` (`about: "notation"`, "translate this message: ..."). Give the
 person the translation, not the notation.

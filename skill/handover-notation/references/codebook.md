@@ -15,7 +15,7 @@ Item tags
 - `goal:` the end state wanted, as something a reader can observe. `done-when:` the check that shows it.
 - `scope:` what is in. `out:` what is left out on purpose. `rule:` a constraint the reader must keep.
 - `done:` finished and checked. `doing:` under way now. `next:` the reader's next step, in order. `left:` not done and not started.
-- `blk:` blocked, and on what. `need:WHO ACTION` something only WHO can do, such as `need:the operator approve deploy to mac`.
+- `blk:` blocked, and on what. `need:WHO ACTION` something only WHO can do, such as `need:operator approve deploy to mac`.
 - `Q:` a question for the reader. `A:` an answer; `A re:<id>` answers the message or question with that id.
 - `D:` a decision taken. `why:` its reason. `alt:X !because Y` the option it beat and why that lost. `rec:` a recommendation the reader decides on.
 - `find:` a fault or fact found. Its first words say the effect in practice, then the cause. `fix:` the change that removes it.
@@ -32,7 +32,7 @@ Item tags
 Certainty and sources
 - A fact with no mark was checked by running or reading it. `(inf)` after a fact: inferred, not checked. `(unk)`: not known.
 - `@path:line` is a place in the repository named in `ctx:`. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
-- `"..."` is quoted word for word. `the operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
+- `"..."` is quoted word for word. `operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
 - Times are SAST unless the time ends in `Z`. Dates are `9Dec`. `N/M` is N of M; a number keeps its unit (`$4.47`, `25min`, `6,349 rows`).
 
 Symbols
