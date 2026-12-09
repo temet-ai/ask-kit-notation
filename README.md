@@ -122,9 +122,11 @@ rewrite.
 
 ### What was not re-measured
 
-The round trip's code and prompts are unchanged. The codebook it gives the translator grew from 10,770 to 12,565
-characters. Its readability section is unchanged word for word, and the new rules are about `chg`, budgets, relays and
-checks. Its fidelity on v20 was not re-measured, since that takes model calls and this work ran none.
+The round trip's code and prompts are unchanged. The codebook it gives the translator grew from 10,770 to 11,570
+characters: v20 gives `chg` one meaning (a site the change forces an edit at, which the sender read) and makes `@path` a
+reference a reader resolves from the file's top. The readability section is unchanged word for word. The checks above
+are tools in this kit, not rules of the language. The round trip's fidelity on v20 was not re-measured, since that
+takes model calls and this work ran none.
 
 ## Files
 

@@ -31,8 +31,7 @@ Item tags
 
 Certainty and sources
 - A fact with no mark was checked by running or reading it. `(inf)` after a fact: inferred, not checked. `(unk)`: not known.
-- A reader that can open the repository reads each file a message names, from the top (its types, constants and doc comment), before the lines the message points at.
-- `@path:line` is a place in the repository named in `ctx:`. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
+- `@path:line` is a place in the repository named in `ctx:`, and a reference: a reader that can open the repository resolves it by reading the file from its top (its types, constants and doc comment), then the line. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
 - `"..."` is quoted word for word. `operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
 - Times are SAST unless the time ends in `Z`. Dates are `9Dec`. `N/M` is N of M; a number keeps its unit (`$4.47`, `25min`, `6,349 rows`).
 
@@ -79,10 +78,8 @@ Writer rules
 6. Add nothing the source does not say, and leave nothing out. A step, constraint or reason that is not written down is not in the message.
 7. One item per line; group items of a kind together, in the order the kind lists.
 8. `code` messages: `#types` with every union arm and `@file`, and every `inj` record with its fields; functions with parameters, defaults, return, `@file`, outputs and exit codes; the full `cmd {}` list; every external call's `fail->` chain; tokenizers as `split{}` and `keep` with a surprising `ex:`; `#walk` with base, step, drops and the full `sort`; shared helpers as `name@file=>` every consumer and each `!` non-consumer; tunable numbers as `K`; `(+S)` marks; one `chg` per likely change, each site read and forced as the `chg` rule says, and each quiet fallback written `else->`.
-9. Budget: about 2.1 characters per token. When cutting, keep first what the reader cannot find again: decisions and their reasons, things tried, numbers, quotes, fallbacks, sorts, exits. Never drop a requirement to meet a budget: a `goal:`, `done-when:`, `need:`, `rule:`, `scope:`, `out:`, `own:`, `by:`, `report:`, a numbered step, or a constraint inside a section (a path, a name, a number, a limit). Shorten its words, or go over the budget and say by how much. Never end mid-fact.
-10. Rewriting or relaying a message (briefing a subagent from your own brief, passing an instruction on): every requirement of the source goes into the rewrite, each with its paths, names and numbers as they were. Check the rewrite against its source before sending (`ask` with `about: "notation"`, "check this message against its source"): each requirement it lost comes back.
-11. A message about code: check it against the repository at the commit you read before sending (`ask` with `about: "notation"`, giving the repository and commit). The check finds names, values, places and `chg` sites the code does not hold, and binds each name to its lines for you; the message does not carry those bindings.
-12. To see how a fresh reader takes a message, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
+9. Budget: about 2.1 characters per token. When cutting, keep first what the reader cannot find again: decisions and their reasons, things tried, numbers, quotes, fallbacks, sorts, exits. Never end mid-fact.
+10. To see how a fresh reader takes a message, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
 
 
 Publication note: the worked example copied from a private session was removed. The language rules are unchanged; recorded experiment measurements refer to the original codebook.
