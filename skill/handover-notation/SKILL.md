@@ -25,7 +25,8 @@ meaning there.
   constants and doc comment), before the lines the message points at. In the notation experiments a receiver that read
   the code it chose scored higher whatever the message's form: prose 5.81 to 6.65 out of 10, the bound notation 3.92
   to 5.06. The receivers that read files from the top gained most.
-- A `chg` site is one the sender read and saw the change cannot work without. `site@file else->Y` is a site the change
+- `chg add`, `chg remove`, `chg rename` and `chg change` say what the change is. A `chg` site is one the sender read and
+  saw the change cannot work without. `site@file else->Y` is a site the change
   passes through quietly, getting Y; `site(inf)` is one the sender did not read.
 - For a plain-English reading without loading the codebook, use `ask` with `about: "notation"`: "translate this
   message: ...".
@@ -39,7 +40,8 @@ meaning there.
 - Follow the order the codebook gives for the kind. Group items of one kind in one block.
 - Keep every number with its unit, every id, path and line, and every quote with who said it and when. Add nothing the
   source does not say.
-- Write a `chg` site only after reading the code there and seeing that the change cannot work without the edit: the
+- Start a `chg` line with the change it describes (`chg add `Kind` member:`, `chg change `DEFAULT_BINDINGS`:`); read as
+  plain `chg kind`, adding and changing were confused. Write a `chg` site only after reading the code there and seeing that the change cannot work without the edit: the
   type's own definition, a match with no fallback (or one that errors), a table listing every member. Give it as
   `site@file`. A site with a quiet fallback is `site@file else->Y`; a site you did not read is `site(inf)`. Change-impact
   lines were where notation handovers were most often false: 43 of 179 such claims (24%), against 71 of 4,173 others.
@@ -65,5 +67,6 @@ person the translation, not the notation.
 On real session mail, notes, thread entries and briefs rewritten in it, a fresh Claude with only the codebook read back
 0.97 to 1.0 of the sender's claims, with no contradictions.
 
-This skill and its codebook are v20 (9 Dec 2026). v20 gave `chg` one meaning (a site the change forces an edit
-at, read by the sender) and made `@path` a reference a reader resolves from the file's top.
+This skill and its codebook are v21 (9 Dec 2026). v20 gave `chg` one meaning (a site the change forces an edit at,
+read by the sender) and made `@path` a reference a reader resolves from the file's top. v21 makes a `chg` line name its
+change and gives `!` a scope, from the language audit (`research/notation_language_audit.md` in neuralese-research).

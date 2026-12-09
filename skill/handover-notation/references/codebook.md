@@ -1,4 +1,4 @@
-Notation codebook v20. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
+Notation codebook v21. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
 
 Readability rules (fixed: keep this section word for word in every version)
 - One meaning per symbol. `>` only ever means "tried in order; the first that applies decides". Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
@@ -45,7 +45,7 @@ Symbols
 - `cmd {a,b(+S)}`: the complete list of subcommands under cmd.
 - `cfg@file {keys} dflt=NAME bad->Y`: a config, its file, its defaults, and what happens when it is unreadable.
 - `^"x"` starts with, `$"x"` ends with, `~"x"` contains. `!` not, `|` or, `&` and. `a>b>c`: tried in order, first match wins. `C?A:B`: if C then A, else B.
-- Parentheses go round alternatives when `|` or `&` joins more than single words, or sits under all, any or every: `all (internal|CHANGELOG.md)`.
+- Parentheses go round alternatives when `|` or `&` joins more than single words, or sits under all, any or every: `all (internal|CHANGELOG.md)`. `!` applies to the one word or name after it; over more, parentheses: `!(`a`,`b`)`.
 - `sort k asc|desc,tie j,stable,within G`: key, direction, tie-break and stability; the sort runs inside each group G, and the groups keep their order.
 - `K NAME=v@site`: a constant. `cap N over->X`: at most N; X happens to the next. `per T`: computed for each T. `esc{a→b}`: in output, a is written as b.
 - Placement: `app grp` after the last item of its group, `app end` after everything, `ins ord` sorted in. `keep bytes`: existing text is unchanged byte for byte.
@@ -53,7 +53,7 @@ Symbols
 Abbreviations
 - dflt default, err error, cfg config, impl implementation, PR pull request, wt worktree, `ex N` exit code N, `ex:` example.
 - `(+S)` in code but not in spec. `(-S)` in spec but not in code. `S§n` spec rule n.
-- `chg X: site@file,... aff Y`: to make change X, these sites must be edited, with effect Y. X is the code name of what changes: chg new `Kind` member. A site is listed only after the sender read the code there and saw that X cannot work without the edit: X's own definition, a match or switch over X with no fallback arm or with one that errors, or a table or list that names every member of X. A site X reaches through a fallback that handles it quietly (`_ =>`, `else`, `default`, a catch-all clause) or through a comparison with an else branch is not forced: write it `site@file else->Y`, Y what X gets there. A site not read is written `site(inf)`. Never list a site because it mentions X.
+- `chg C X: site@file,... aff Y`: to make change C to X, these sites must be edited, with effect Y. C names the change: `add`, `remove`, `rename` or `change`; X is the code name it applies to: chg add `Kind` member, chg change `DEFAULT_BINDINGS`. A site is listed only after the sender read the code there and saw that X cannot work without the edit: X's own definition, a match or switch over X with no fallback arm or with one that errors, or a table or list that names every member of X. A site X reaches through a fallback that handles it quietly (`_ =>`, `else`, `default`, a catch-all clause) or through a comparison with an else branch is not forced: write it `site@file else->Y`, Y what X gets there. A site not read is written `site(inf)`. Never list a site because it mentions X.
 - `ab=meaning` defines a short form for this message, on its own line before first use. Code names, issue numbers, ids and quotes are copied exactly, never shortened.
 
 Message kinds: what each carries, in this order

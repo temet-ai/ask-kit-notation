@@ -23,7 +23,7 @@ What `ask` answers with it (`about: "notation"`):
 
 It changes nothing. Translation and the round trip run `claude -p` (sonnet, no tools, no hooks, no MCP servers).
 
-The codebook is `skill/handover-notation/references/codebook.md` (v20), and `skill/handover-notation/SKILL.md` tells a
+The codebook is `skill/handover-notation/references/codebook.md` (v21), and `skill/handover-notation/SKILL.md` tells a
 session how to read, write, check and translate the notation. The v18 codebook the notation experiments used is kept
 as it was in `research/notation_lab5/codebook.md`. On real session mail, notes, work-thread entries and briefs rewritten
 in it by a fresh sonnet with the codebook alone, the round trip read back 0.97 to 1.0 of the sender's claims with no
@@ -122,11 +122,12 @@ rewrite.
 
 ### What was not re-measured
 
-The round trip's code and prompts are unchanged. The codebook it gives the translator grew from 10,770 to 11,570
+The round trip's code and prompts are unchanged. The codebook it gives the translator grew from 10,770 (v19) to 11,749
 characters: v20 gives `chg` one meaning (a site the change forces an edit at, which the sender read) and makes `@path` a
-reference a reader resolves from the file's top. The readability section is unchanged word for word. The checks above
-are tools in this kit, not rules of the language. The round trip's fidelity on v20 was not re-measured, since that
-takes model calls and this work ran none.
+reference a reader resolves from the file's top; v21 makes a `chg` line name its change (`add`, `remove`, `rename`,
+`change`) and gives `!` a scope, from the language audit (`research/notation_language_audit.md`). The readability
+section is unchanged word for word. The checks above are tools in this kit, not rules of the language. The round trip's
+fidelity on v21 was not re-measured, since that takes model calls and this work ran none.
 
 ## Files
 

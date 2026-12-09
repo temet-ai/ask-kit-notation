@@ -44,7 +44,7 @@ export function parseChg(line) {
   if (colon < 0) return { subject: body.trim(), subjectName: null, sites: [], notes: [], raw: line };
   const subjectText = body.slice(0, colon).trim();
   const tick = subjectText.match(/`([^`]+)`/);
-  const subjectName = tick ? tick[1] : subjectText.replace(/^(new|a|an|add(ing)?|change|changing|rename)\s+/i, "").replace(/\s+(arm|member|value|variant|case|kind|field)s?$/i, "").trim() || null;
+  const subjectName = tick ? tick[1] : subjectText.replace(/^(new|a|an|add(ing)?|remov(e|ing)|change|changing|rename|renaming)\s+/i, "").replace(/\s+(arm|member|value|variant|case|kind|field)s?$/i, "").trim() || null;
   let rest = body.slice(colon + 1);
   let effect = null;
   const aff = outside(rest).search(/\saff\s/);
