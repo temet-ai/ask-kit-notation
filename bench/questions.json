@@ -13,10 +13,10 @@
     },
     {
       "id": "symbol-gt",
-      "q": "In the handover notation's codebook, what does > mean, and how are steps that all run written instead?",
+      "q": "In the handover notation's codebook, what does > mean, and how are options tried in order, where the first that applies decides, written?",
       "expect": [
-        "tried in order|first (match|that applies)",
-        "then|->"
+        "compar|greater",
+        "first:"
       ]
     },
     {

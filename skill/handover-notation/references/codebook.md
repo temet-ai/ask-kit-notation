@@ -1,7 +1,7 @@
 Notation codebook v21. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
 
 Readability rules (fixed: keep this section word for word in every version)
-- One meaning per symbol. `>` only ever means "tried in order; the first that applies decides". Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
+- One meaning per symbol. `>` and `<` only ever compare: greater than, less than (`>=`, `<=` with equals). Options tried in order, where the first that applies decides, are written `first:a,b,c`. Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
 - Every code name (function, field, signal, event, constant, config key, type, enum value, file) is in backticks: `emit` `changed`. Text outside backticks is plain English, never code.
 - An arrow never stands for a condition. A step that happens only when C holds is written `C?A`. A chain `a->b->c` means each step always follows the one before.
 
@@ -44,7 +44,7 @@ Symbols
 - `inj R{f,...}@def built@site`: a record of injected functions, where it is defined and where the real one is built.
 - `cmd {a,b(+S)}`: the complete list of subcommands under cmd.
 - `cfg@file {keys} dflt=NAME bad->Y`: a config, its file, its defaults, and what happens when it is unreadable.
-- `^"x"` starts with, `$"x"` ends with, `~"x"` contains. `!` not, `|` or, `&` and. `a>b>c`: tried in order, first match wins. `C?A:B`: if C then A, else B.
+- `^"x"` starts with, `$"x"` ends with, `~"x"` contains. `!` not, `|` or, `&` and. `a>b`, `a<b`, `a>=b`, `a<=b`: compare. `first:a,b,c`: tried in order, the first that applies decides. `C?A:B`: if C then A, else B.
 - Parentheses go round alternatives when `|` or `&` joins more than single words, or sits under all, any or every: `all (internal|CHANGELOG.md)`. `!` applies to the one word or name after it; over more, parentheses: `!(`a`,`b`)`.
 - `sort k asc|desc,tie j,stable,within G`: key, direction, tie-break and stability; the sort runs inside each group G, and the groups keep their order.
 - `K NAME=v@site`: a constant. `cap N over->X`: at most N; X happens to the next. `per T`: computed for each T. `esc{a→b}`: in output, a is written as b.

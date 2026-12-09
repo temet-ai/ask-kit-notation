@@ -23,8 +23,8 @@ What callers ask, and how to answer:
   Report, in this order: whether the round trip passes the bar (fidelity at least 0.85 and at most one error) and each
   misread claim with its fragment; the dropped requirements, each with the anchors that went; the code findings, each
   with its `at` line, then the `unchecked` chg sites; the pattern findings grouped by rule with line numbers; the
-  estimated tokens against the budget. A finding is a place to look, not a verdict: a `>` that does mean "tried in
-  order" is fine, and a dropped requirement may have been restated in other words. Do not put the `bindings` into the
+  estimated tokens against the budget. A finding is a place to look, not a verdict: a chain of comparisons such as `10>x>0` is
+  fine, and a dropped requirement may have been restated in other words. Do not put the `bindings` into the
   message: they are for the sender to check lines against the code, and handles in the text made messages harder to
   read.
 - **What does a symbol, tag or rule mean?** Read `notation.codebook()` and quote the rule with its section.

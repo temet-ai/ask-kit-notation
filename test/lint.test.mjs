@@ -9,7 +9,12 @@ test("code names inside backticks pass, outside are found", () => {
   assert.ok(rules("decode_index raises GIndexError").includes("bare-code-name"));
 });
 
-test("a `>` inside backticks is not a finding; one in plain text is", () => {
+test("`>` only compares: one comparison passes, a chain is found", () => {
+  assert.deepEqual(rules("`size`>`max_file`->skipped; fails>=3"), []);
+  assert.deepEqual(rules("first:retry,probe,repair"), []);
+});
+
+test("a `>` inside backticks is not a finding; a chain in plain text is", () => {
   assert.deepEqual(rules("order: `a`,`b`; `x>y`"), []);
   assert.deepEqual(rules("retry > probe > repair"), ["gt-meaning", "gt-meaning"]);
   assert.deepEqual(rules("a -> b => c >= d"), []);

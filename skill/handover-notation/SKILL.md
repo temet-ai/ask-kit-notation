@@ -60,7 +60,7 @@ person the translation, not the notation.
 
 - No guessing what a line is: an ask, a constraint, a blocker and a finding each carry their own tag.
 - No guessing how sure the sender is: an unmarked fact was checked, `(inf)` was not.
-- No guessing order or scope: steps are numbered, `>` means only "first that applies", `out:` and `own:` say what to
+- No guessing order or scope: steps are numbered, `first:a,b,c` means the first that applies decides, `>` only compares, `out:` and `own:` say what to
   leave alone.
 - Every number, id, path and quote exactly as the sender had it.
 
@@ -69,4 +69,4 @@ On real session mail, notes, thread entries and briefs rewritten in it, a fresh 
 
 This skill and its codebook are v21 (9 Dec 2026). v20 gave `chg` one meaning (a site the change forces an edit at,
 read by the sender) and made `@path` a reference a reader resolves from the file's top. v21 makes a `chg` line name its
-change and gives `!` a scope, from the language audit (`research/notation_language_audit.md` in neuralese-research).
+change, gives `!` a scope, and makes `>` only compare (`first:a,b,c` for the first that applies), from the language audit (`research/notation_language_audit.md` in neuralese-research).

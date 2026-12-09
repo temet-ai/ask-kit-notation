@@ -73,11 +73,16 @@ export function lint(message, { budget = null, charsPerToken = 2.1 } = {}) {
     }
   }
 
-  // 2. `>` outside backticks: one meaning only, tried in order and the first that applies decides
-  for (const m of masked.matchAll(/(?<![-=<>])>(?![=>])/g)) {
-    add("gt-meaning", m.index, 1,
-      "`>` may only mean \"tried in order; the first that applies decides\"",
-      "if the steps all run, write `a, then b`; for an output order write `order: a,b,c`; for a choice write `X over Y` with the reason");
+  // 2. `>` only compares (codebook v21). One comparison `a>b` passes; a chain `a>b>c` cannot be one, so it stands for
+  // an order, a sequence or a precedence, which have their own forms.
+  for (const seg of masked.matchAll(/[^;,\n]+/g)) {
+    const gts = [...seg[0].matchAll(/(?<![-=<>])>(?![=>])/g)];
+    if (gts.length < 2) continue;
+    for (const m of gts) {
+      add("gt-meaning", seg.index + m.index, 1,
+        "`>` only compares; a chain `a>b>c` is not a comparison",
+        "for options tried in order where the first that applies decides write `first:a,b,c`; if the steps all run, `a, then b`; for an output order `order: a,b,c`; for a choice `X over Y` with the reason");
+    }
   }
 
   // 3. an arrow chain whose step carries a condition
