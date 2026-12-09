@@ -10,6 +10,10 @@ import { readFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { parseChg, verify } from "./verify.mjs";
+import { dropped } from "./dropped.mjs";
+
+export { verify, dropped, parseChg };
 
 const home = (p) => (p?.startsWith("~/") ? join(homedir(), p.slice(2)) : p);
 
@@ -61,6 +65,7 @@ export function lint(message, { budget = null, charsPerToken = 2.1 } = {}) {
     for (const m of masked.matchAll(re)) {
       const key = `${m.index}:${m[0]}`;
       if (seen.has(key)) continue;
+      if (kind === "file" && /@[\w./-]*$/.test(masked.slice(Math.max(0, m.index - 80), m.index))) continue; // `f@file`: the codebook's place form
       seen.add(key);
       add("bare-code-name", m.index, m[0].length,
         `\`${m[0]}\` looks like a code name (${kind}) outside backticks, so a reader may take it as plain English`,
@@ -100,6 +105,31 @@ export function lint(message, { budget = null, charsPerToken = 2.1 } = {}) {
       `put parentheses round the alternatives: \`${m[1]} (a|b)\``);
   }
 
+  // 6. chg lines: what the sender must have seen (codebook v20). Each site is a code name with `@file`, read there;
+  // a site not read is marked `(inf)`; the changed type is named in backticks.
+  text.split("\n").forEach((raw, li) => {
+    const c = parseChg(raw);
+    if (!c) return;
+    const at = (t) => { const i = raw.indexOf(t); return text.split("\n").slice(0, li).join("\n").length + (li ? 1 : 0) + Math.max(0, i); };
+    if (!c.subjectIsCode && c.sites.some((s) => !s.inferred)) {
+      add("chg-subject-not-code", at(c.subject), c.subject.length,
+        `the changed thing "${c.subject}" is not a code name, so neither a reader nor the check can find its members`,
+        "name the type in backticks: chg new `Kind` member: ...");
+    }
+    for (const s of c.sites) {
+      if (s.inferred) continue;
+      if (s.kind === "plain" || s.kind === "word") {
+        add("chg-site-not-code", at(s.text), s.text.length,
+          `chg site "${s.text}" names no code: a reader cannot find it`,
+          "name the site in backticks with `@file` after reading it there, or mark it `(inf)`");
+      } else if (s.kind === "name" && !s.file) {
+        add("chg-site-unplaced", at(s.text), s.text.length,
+          `chg site ${s.text} gives no file: a site is written after reading it, and says where`,
+          `write ${s.text}@file, or mark it ${s.text}(inf) if it was not read`);
+      }
+    }
+  });
+
   findings.sort((a, b) => a.line - b.line || a.col - b.col);
   const chars = text.length;
   const estTokens = Math.ceil(chars / charsPerToken);
@@ -109,7 +139,7 @@ export function lint(message, { budget = null, charsPerToken = 2.1 } = {}) {
     budget,
     over_budget: budget ? estTokens > budget : null,
     findings,
-    note: "A script finds only what a pattern can: a bare one-word code name such as `emit`, a dropped condition or a symbol the codebook does not define needs roundtrip(), which translates the message with the codebook alone and compares the result with what you meant.",
+    note: "A script finds only what a pattern can: a bare one-word code name such as `emit`, a dropped condition or a symbol the codebook does not define needs roundtrip(), which translates the message with the codebook alone and compares the result with what you meant. Give `repo` to check names, values and chg sites against the code, and `source` to list requirements a rewrite dropped.",
   };
 }
 
@@ -178,11 +208,23 @@ export function make({ settings = {}, push = () => {} } = {}) {
     };
   }
 
-  function check(message, { meaning = null, budget = null } = {}) {
-    const l = lint(message, { budget });
-    if (!meaning) return { lint: l, roundtrip: null };
-    return { lint: l, roundtrip: roundtrip(message, meaning) };
+  // Everything that applies: lint always; with `repo` the code check (sender side, at `commit`, HEAD when left out,
+  // under `path`); with `source` (or `requirements`) the requirements the message dropped; with `meaning` the round
+  // trip. The code and drop checks make no model call.
+  function check(message, { meaning = null, budget = null, source = null, requirements = null, repo = null, commit = null, path = null } = {}) {
+    const out = { lint: lint(message, { budget }), code: null, dropped: null, roundtrip: null };
+    if (repo) {
+      push(`checking names, values and chg sites against ${repo}${commit ? ` at ${commit}` : ""}`);
+      out.code = verify(message, { repo: home(repo), commit: commit || "HEAD", path: path || "" });
+    }
+    if (source || requirements) out.dropped = dropped(source, message, { requirements });
+    if (meaning) out.roundtrip = roundtrip(message, meaning);
+    return out;
   }
 
-  return { codebook, codebookPath, lint: (m, o) => lint(m, o), translate, roundtrip, check };
+  return {
+    codebook, codebookPath, lint: (m, o) => lint(m, o), translate, roundtrip, check,
+    verify: (m, o) => verify(m, { ...o, repo: home(o.repo) }),
+    dropped: (source, rewrite, o) => dropped(source, rewrite, o),
+  };
 }

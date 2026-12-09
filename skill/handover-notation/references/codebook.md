@@ -1,4 +1,4 @@
-Notation codebook v19. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
+Notation codebook v20. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
 
 Readability rules (fixed: keep this section word for word in every version)
 - One meaning per symbol. `>` only ever means "tried in order; the first that applies decides". Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
@@ -31,6 +31,7 @@ Item tags
 
 Certainty and sources
 - A fact with no mark was checked by running or reading it. `(inf)` after a fact: inferred, not checked. `(unk)`: not known.
+- A reader that can open the repository reads each file a message names, from the top (its types, constants and doc comment), before the lines the message points at.
 - `@path:line` is a place in the repository named in `ctx:`. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
 - `"..."` is quoted word for word. `operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
 - Times are SAST unless the time ends in `Z`. Dates are `9Dec`. `N/M` is N of M; a number keeps its unit (`$4.47`, `25min`, `6,349 rows`).
@@ -53,7 +54,7 @@ Symbols
 Abbreviations
 - dflt default, err error, cfg config, impl implementation, PR pull request, wt worktree, `ex N` exit code N, `ex:` example.
 - `(+S)` in code but not in spec. `(-S)` in spec but not in code. `S§n` spec rule n.
-- `chg X: site:edit,... aff Y`: to make change X, make these edits, with effect Y.
+- `chg X: site@file,... aff Y`: to make change X, these sites must be edited, with effect Y. X is the code name of what changes: chg new `Kind` member. A site is listed only after the sender read the code there and saw that X cannot work without the edit: X's own definition, a match or switch over X with no fallback arm or with one that errors, or a table or list that names every member of X. A site X reaches through a fallback that handles it quietly (`_ =>`, `else`, `default`, a catch-all clause) or through a comparison with an else branch is not forced: write it `site@file else->Y`, Y what X gets there. A site not read is written `site(inf)`. Never list a site because it mentions X.
 - `ab=meaning` defines a short form for this message, on its own line before first use. Code names, issue numbers, ids and quotes are copied exactly, never shortened.
 
 Message kinds: what each carries, in this order
@@ -77,9 +78,11 @@ Writer rules
 5. Write facts, not sentences: no articles, no linking words, no repeated subject, no "the", "which", "so that", "in order to". `x->y` for "x leads to y", `;` between facts, `|` between alternatives. No spaces around `=|&>:`. Several items of one kind go in one block under the tag alone, never with the tag repeated on each line.
 6. Add nothing the source does not say, and leave nothing out. A step, constraint or reason that is not written down is not in the message.
 7. One item per line; group items of a kind together, in the order the kind lists.
-8. `code` messages: `#types` with every union arm and `@file`, and every `inj` record with its fields; functions with parameters, defaults, return, `@file`, outputs and exit codes; the full `cmd {}` list; every external call's `fail->` chain; tokenizers as `split{}` and `keep` with a surprising `ex:`; `#walk` with base, step, drops and the full `sort`; shared helpers as `name@file=>` every consumer and each `!` non-consumer; tunable numbers as `K`; `(+S)` marks; one `chg` per likely change, including a new enum member with every table that maps it.
-9. Budget: about 2.1 characters per token. When cutting, keep first what the reader cannot find again: decisions and their reasons, things tried, numbers, quotes, fallbacks, sorts, exits. Never end mid-fact.
-10. To see how a fresh reader takes a message, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
+8. `code` messages: `#types` with every union arm and `@file`, and every `inj` record with its fields; functions with parameters, defaults, return, `@file`, outputs and exit codes; the full `cmd {}` list; every external call's `fail->` chain; tokenizers as `split{}` and `keep` with a surprising `ex:`; `#walk` with base, step, drops and the full `sort`; shared helpers as `name@file=>` every consumer and each `!` non-consumer; tunable numbers as `K`; `(+S)` marks; one `chg` per likely change, each site read and forced as the `chg` rule says, and each quiet fallback written `else->`.
+9. Budget: about 2.1 characters per token. When cutting, keep first what the reader cannot find again: decisions and their reasons, things tried, numbers, quotes, fallbacks, sorts, exits. Never drop a requirement to meet a budget: a `goal:`, `done-when:`, `need:`, `rule:`, `scope:`, `out:`, `own:`, `by:`, `report:`, a numbered step, or a constraint inside a section (a path, a name, a number, a limit). Shorten its words, or go over the budget and say by how much. Never end mid-fact.
+10. Rewriting or relaying a message (briefing a subagent from your own brief, passing an instruction on): every requirement of the source goes into the rewrite, each with its paths, names and numbers as they were. Check the rewrite against its source before sending (`ask` with `about: "notation"`, "check this message against its source"): each requirement it lost comes back.
+11. A message about code: check it against the repository at the commit you read before sending (`ask` with `about: "notation"`, giving the repository and commit). The check finds names, values, places and `chg` sites the code does not hold, and binds each name to its lines for you; the message does not carry those bindings.
+12. To see how a fresh reader takes a message, check it: a fresh Claude translates it with this codebook alone and every misread item comes back (`ask` with `about: "notation"`).
 
 
 Publication note: the worked example copied from a private session was removed. The language rules are unchanged; recorded experiment measurements refer to the original codebook.

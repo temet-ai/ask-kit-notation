@@ -26,6 +26,14 @@
         "gt-meaning|>",
         "arrow|condition"
       ]
+    },
+    {
+      "id": "dropped-relay",
+      "q": "Check this message against its source before I send it.\nSource:\nbrief re:g scanner\ngoal:`src/scan.nim` walks roots, writes index\n#store\nindex at `~/.local/share/g/index`; visits trimmed to last 5,000 on reindex\nMessage:\nbrief re:g scanner\ngoal:`src/scan.nim` walks roots,writes index\n#store\nvisits trimmed on reindex",
+      "expect": [
+        "local/share/g/index",
+        "5,?000"
+      ]
     }
   ]
 }

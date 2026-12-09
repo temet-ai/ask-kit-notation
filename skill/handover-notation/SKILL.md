@@ -21,6 +21,12 @@ meaning there.
 - A fact marked `(inf)` was not checked; `(unk)` is not known; an unmarked fact was checked.
 - Quotes are word for word. Names in backticks are exact code. Anything the message does not state is unknown: say so
   rather than guess.
+- When you can open the repository, read each file the message names, starting at the top of the file (its types,
+  constants and doc comment), before the lines the message points at. In the notation experiments a receiver that read
+  the code it chose scored higher whatever the message's form: prose 5.81 to 6.65 out of 10, the bound notation 3.92
+  to 5.06. The receivers that read files from the top gained most.
+- A `chg` site is one the sender read and saw the change cannot work without. `site@file else->Y` is a site the change
+  passes through quietly, getting Y; `site(inf)` is one the sender did not read.
 - For a plain-English reading without loading the codebook, use `ask` with `about: "notation"`: "translate this
   message: ...".
 
@@ -33,9 +39,24 @@ meaning there.
 - Follow the order the codebook gives for the kind. Group items of one kind in one block.
 - Keep every number with its unit, every id, path and line, and every quote with who said it and when. Add nothing the
   source does not say.
-- To see how a fresh reader will take a message: `ask` with `about: "notation"`, "check this message, meaning: <what
-  it should say in plain English>". A fresh Claude translates it with the codebook alone, and every item it misread
-  comes back with the fragment it came from.
+- Never drop a requirement to save length: a `goal:`, `done-when:`, `need:`, `rule:`, `scope:`, `out:`, `own:`, `by:`,
+  `report:`, a numbered step, or a constraint's path, name or number. Shorten its words or go over the budget and say
+  by how much. Under a 400-token budget, briefs relayed through four agents kept 0.82 of their requirements in the
+  notation against 0.92 in prose, because the notation met the budget by dropping them.
+- Write a `chg` site only after reading the code there and seeing that the change cannot work without the edit: the
+  type's own definition, a match with no fallback (or one that errors), a table listing every member. Give it as
+  `site@file`. A site with a quiet fallback is `site@file else->Y`; a site you did not read is `site(inf)`. Change-impact
+  lines were where notation handovers were most often false: 43 of 179 such claims (24%), against 71 of 4,173 others.
+- Before sending:
+  - a message about code: check it against the repository at the commit you read: `ask` with `about: "notation"`,
+    "check this message against <repo> at <commit>". It finds names, values, places and `chg` sites the code does not
+    hold, with no model call. It also lists where each name is (`bindings`): those are for you; the message stays
+    plain notation, since handles in the text made messages harder to read (3.92 against 4.83 out of 10).
+  - a rewrite or relay of another message: "check this message against its source: <source>". Every requirement it
+    lost comes back with the paths, names and numbers that went.
+  - any message a fresh reader must get right: "check this message, meaning: <what it should say in plain English>".
+    A fresh Claude translates it with the codebook alone, and every item it misread comes back with the fragment it
+    came from.
 
 ## Translating for a person
 
@@ -54,3 +75,6 @@ person the translation, not the notation.
 
 On real session mail, notes, thread entries and briefs rewritten in it, a fresh Claude with only the codebook read back
 0.97 to 1.0 of the sender's claims, with no contradictions.
+
+This skill and its codebook are v20 (9 Dec 2026). v20 added the `chg` rule, the rule against dropping requirements, the
+check against code and against a source, and reading named files from the top.

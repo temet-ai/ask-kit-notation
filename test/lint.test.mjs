@@ -30,6 +30,16 @@ test("alternatives under all without parentheses are found", () => {
   assert.deepEqual(rules("all (internal|CHANGELOG)"), []);
 });
 
+test("a chg line names its type in code, and each site with a file or (inf)", () => {
+  assert.deepEqual(rules("chg new Class: `fit`"), ["chg-subject-not-code", "chg-site-unplaced"]);
+  assert.deepEqual(rules("chg new `Kind` member: report tables"), ["chg-site-not-code"]);
+  assert.deepEqual(rules("chg new `Class` member: `caps`@protocol.zig,`fit`@queue.zig else->light,`classify`(inf)"), []);
+});
+
+test("a file after @ is the codebook's place form, not a bare code name", () => {
+  assert.deepEqual(rules("`fit`@src/daemon/queue.zig:139"), []);
+});
+
 test("token estimate and budget", () => {
   const l = lint("x".repeat(2100), { budget: 400 });
   assert.equal(l.estimated_tokens, 1000);
