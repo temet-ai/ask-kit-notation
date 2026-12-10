@@ -23,7 +23,7 @@ What `ask` answers with it (`about: "notation"`):
 
 It changes nothing. Translation and the round trip run `claude -p` (sonnet, no tools, no hooks, no MCP servers).
 
-The codebook is `skill/handover-notation/references/codebook.md` (v21), and `skill/handover-notation/SKILL.md` tells a
+The codebook is `skill/handover-notation/references/codebook.md` (v22), and `skill/handover-notation/SKILL.md` tells a
 session how to read, write, check and translate the notation. The v18 codebook the notation experiments used is kept
 as it was in `research/notation_lab5/codebook.md`. On real session mail, notes, work-thread entries and briefs rewritten
 in it by a fresh sonnet with the codebook alone, the round trip read back 0.97 to 1.0 of the sender's claims with no
@@ -139,4 +139,4 @@ check), `dropped.mjs` (the drop check), `cli.mjs` (`lint`, `verify`, `dropped` a
 
 Install on this machine: `ask-kit kit link /path/to/neuralese-research/kit/ask-kit-notation` (the kit
 lives in the neuralese-research repository; `/path/to/ask-kit-notation` links to it). The skill:
-`~/.claude/skills/handover-notation` links to `skill/handover-notation` on omit and is a copy on the Mac and infra.
+`~/.claude/skills/handover-notation` links to `skill/handover-notation` on omit and is a copy on the Mac, infra and deus.

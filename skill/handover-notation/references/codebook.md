@@ -33,7 +33,7 @@ Item tags
 Certainty and sources
 - A fact with no mark was checked by running or reading it. `(inf)` after a fact: inferred, not checked. `(unk)`: not known.
 - `@path:line` is a place in the repository named in `ctx:`, and a reference: a reader that can open the repository resolves it by reading the file from its top (its types, constants and doc comment), then the line. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
-- `(from WHO)` after an item: WHO asked for, said or decided it, and the sender passes it on: `need:reader re-measure at head (from temet-work-ui)`. An item without it is the sender's own.
+- `(from WHO)` after an item: WHO asked for, said or decided it, and the sender passes it on: `need:reader rebase onto main before review (from T7)`. An item without it is the sender's own.
 - `"..."` is quoted word for word. `operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
 - Times are SAST unless the time ends in `Z`. Dates are `9Dec`. `N/M` is N of M; a number keeps its unit (`$4.47`, `25min`, `6,349 rows`).
 
