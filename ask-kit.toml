@@ -1,6 +1,6 @@
 id = "temet.notation"
 name = "notation"
-version = "0.3.0"
+version = "0.4.0"
 min_ask_kit = "0.9.0"
 requires = ["claude"]
 says = "the session notation, the compact tagged form Claude sessions and agents use for messages to each other (briefs, mail, handoffs, status, findings, reviews, questions and answers, lessons, notes, descriptions of code; the handover-notation skill's codebook): what a message written in it says, translated into plain English for a person; whether a message is ready to send (code names outside backticks, a chain of `>` (which only compares), an arrow standing for a condition, `=` meaning 'is a kind of', `chg` lines with unread or unnamed sites; checked against the code at a commit: names, quoted literals, constants, exit codes, files and `chg` sites the repository does not hold; checked against the message it rewrites or relays: every requirement it dropped; and a round trip in which a fresh Claude translates it with the codebook alone and the result is compared with what the sender meant, with each misread fragment); and what a symbol, tag or rule of the codebook means"

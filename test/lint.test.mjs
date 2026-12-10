@@ -23,6 +23,15 @@ test("a `>` inside backticks is not a finding; a chain in plain text is", () => 
 test("an arrow chain carrying a condition is found", () => {
   assert.ok(rules("commit → staged → deny if findings").includes("arrow-condition"));
   assert.deepEqual(rules("scan → dedup → write"), []);
+  assert.ok(rules("judge T4->T4 passes only if C4 splits").includes("arrow-condition"));
+});
+
+test("v22 forms: an option with its consequence, a cause, a passed-on request", () => {
+  const msg = ["decide re:T4 failing C4", "need:reader decide", "opt:",
+    "judge T4 on its 6 parts only->T4 passes", "T4 waits until T5,T6,T8 commit, then reports again",
+    "need:reader re-measure `build/components.json` at head (from temet-work-ui)",
+    "blk:head `e35a5c9` cannot build export because T10 staleness guard works"].join("\n");
+  assert.deepEqual(rules(msg), []);
 });
 
 test("= meaning 'is a kind of' is found", () => {

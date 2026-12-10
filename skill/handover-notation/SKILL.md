@@ -18,7 +18,10 @@ meaning there.
   `note`, `code`) and the subject after `re:`.
 - A tag alone on its line heads a block; every line under it is an item of that kind until the next tag.
 - `need:WHO` is something only WHO can do. `blk:` is what stops the work. `next:` and `1.` `2.` are steps in order.
-- A fact marked `(inf)` was not checked; `(unk)` is not known; an unmarked fact was checked.
+- A fact marked `(inf)` was not checked; `(unk)` is not known; an unmarked fact was checked. `(from WHO)` after an item:
+  WHO asked for or said it and the sender passes it on; an item without it is the sender's own.
+- `;` between facts states no link. `x->y` is x leads to y (a cause, a result, a next state); `y because x` is the
+  same with the effect first. `opt:X->Y` is an option still open and what choosing it leads to.
 - Quotes are word for word. Names in backticks are exact code. Anything the message does not state is unknown: say so
   rather than guess.
 - When you can open the repository, read each file the message names, starting at the top of the file (its types,
@@ -40,6 +43,9 @@ meaning there.
 - Follow the order the codebook gives for the kind. Group items of one kind in one block.
 - Keep every number with its unit, every id, path and line, and every quote with who said it and when. Add nothing the
   source does not say.
+- Keep the links the source states: a cause or result as `->` or `because`, never a bare `;`; who a passed-on request
+  came from as `(from WHO)`; what each open option leads to as `opt:X->Y`. These were all four of the claims lost when
+  six real messages were rewritten with v21 and read back.
 - Start a `chg` line with the change it describes (`chg add `Kind` member:`, `chg change `DEFAULT_BINDINGS`:`); read as
   plain `chg kind`, adding and changing were confused. Write a `chg` site only after reading the code there and seeing that the change cannot work without the edit: the
   type's own definition, a match with no fallback (or one that errors), a table listing every member. Give it as
@@ -67,6 +73,8 @@ person the translation, not the notation.
 On real session mail, notes, thread entries and briefs rewritten in it, a fresh Claude with only the codebook read back
 0.97 to 1.0 of the sender's claims, with no contradictions.
 
-This skill and its codebook are v21 (9 Dec 2026). v20 gave `chg` one meaning (a site the change forces an edit at,
+This skill and its codebook are v22 (10 Dec 2026). v22 gives a cause or result one form (`->` or `because`, never a bare
+`;`), a passed-on request its source (`(from WHO)`) and an open option its consequence (`opt:X->Y`), from the claims the
+v21 read-back lost (`results/notation-v21/` in neuralese-research). v20 gave `chg` one meaning (a site the change forces an edit at,
 read by the sender) and made `@path` a reference a reader resolves from the file's top. v21 makes a `chg` line name its
 change, gives `!` a scope, and makes `>` only compare (`first:a,b,c` for the first that applies), from the language audit (`research/notation_language_audit.md` in neuralese-research).

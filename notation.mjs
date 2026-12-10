@@ -88,11 +88,12 @@ export function lint(message, { budget = null, charsPerToken = 2.1 } = {}) {
   // 3. an arrow chain whose step carries a condition
   for (const m of masked.matchAll(/[^;\n]*(?:→|->)[^;\n]*/g)) {
     const seg = m[0];
-    const cond = seg.match(/\b(if|when|unless|only|except|whenever)\b|\?(?!\?)/);
+    // "only" alone means "just" (`6 parts only->T4 passes`); "only if" and "only when" are conditions.
+    const cond = seg.match(/\b(if|when|unless|except|whenever)\b|\?(?!\?)/);
     if (cond && /(?:→|->)/.test(seg)) {
       add("arrow-condition", m.index, seg.length,
         "an arrow chain holds a condition; arrows must mean each step always follows the one before",
-        "write the conditional step as `if C: A` (or the codebook's own condition form) and keep arrows for steps that always happen");
+        "write the conditional step as `C?A` and keep arrows for steps that always happen");
     }
   }
 

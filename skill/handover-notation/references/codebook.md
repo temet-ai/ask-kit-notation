@@ -1,4 +1,4 @@
-Notation codebook v21. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
+Notation codebook v22. For any message one session writes for another agent to read: mail, notes, briefs, handoffs, status, findings, reviews, questions and answers, lessons, and descriptions of code. Its aim is accurate communication: every item's kind, certainty, source and order is explicit, so the reader gets exactly what the sender meant and nothing has to be guessed from phrasing.
 
 Readability rules (fixed: keep this section word for word in every version)
 - One meaning per symbol. `>` and `<` only ever compare: greater than, less than (`>=`, `<=` with equals). Options tried in order, where the first that applies decides, are written `first:a,b,c`. Steps that all run are written `a, then b`; an output order is `order: a,b,c`; a choice is `X over Y why:Z`.
@@ -8,7 +8,7 @@ Readability rules (fixed: keep this section word for word in every version)
 Layout
 - A message is lines. A line that starts with a tag and a colon (`done:`, `Q:`) is one item of that kind; the tags are below. A tag alone on its line (`rule:`) heads a block: each line under it, up to the next tag, is one item of that kind.
 - `#name` at the start of a line opens a section that runs to the next such line. A `#` inside a line, after a repository name (`mike#704`) or alone before digits (`#704`), is an issue or pull request number, never a section.
-- `;` or `,` separates facts within an item. `name: text` inside an item means "about name, this holds".
+- `;` or `,` separates facts within an item and states no link between them: a cause or a result between two facts is written `->` or `because` (Symbols). `name: text` inside an item means "about name, this holds".
 - The first line says what the message is: its kind, and its subject after `re:`. `status re:mike#704`. Kinds: `status`, `brief`, `handoff`, `find`, `review`, `ask`, `answer`, `decide`, `lesson`, `note`, `code`.
 
 Item tags
@@ -18,6 +18,7 @@ Item tags
 - `blk:` blocked, and on what. `need:WHO ACTION` something only WHO can do, such as `need:operator approve deploy to mac`.
 - `Q:` a question for the reader. `A:` an answer; `A re:<id>` answers the message or question with that id.
 - `D:` a decision taken. `why:` its reason. `alt:X !because Y` the option it beat and why that lost. `rec:` a recommendation the reader decides on.
+- `opt:X->Y` an option for a decision still open, and Y what choosing it leads to. Several options go in a block under `opt:`, one per line.
 - `find:` a fault or fact found. Its first words say the effect in practice, then the cause. `fix:` the change that removes it.
 - `risk:` what could go wrong. `ev:` the evidence: a count, a measure or a quote, with where it came from.
 - `f[block|fix|note]:` one review finding at that grade. `verdict:PASS|REVISE` a review's result.
@@ -32,12 +33,13 @@ Item tags
 Certainty and sources
 - A fact with no mark was checked by running or reading it. `(inf)` after a fact: inferred, not checked. `(unk)`: not known.
 - `@path:line` is a place in the repository named in `ctx:`, and a reference: a reader that can open the repository resolves it by reading the file from its top (its types, constants and doc comment), then the line. `@repo:path:line` is a place in another repository. `req N` a captured request, `ses <8 hex>` a session, `turn N` an operator turn, `lesson N` a lesson.
+- `(from WHO)` after an item: WHO asked for, said or decided it, and the sender passes it on: `need:reader re-measure at head (from temet-work-ui)`. An item without it is the sender's own.
 - `"..."` is quoted word for word. `operator 9Dec 08:08:"..."` is a person's words with when they wrote them; never shorten, merge or paraphrase inside quotes.
 - Times are SAST unless the time ends in `Z`. Dates are `9Dec`. `N/M` is N of M; a number keeps its unit (`$4.47`, `25min`, `6,349 rows`).
 
 Symbols
 - `f(a,b=v)->r`: f takes a and b (default v) and returns r. `{x:T}` record, N number, S string, B bool, `[T]` list, `x?` optional (None means absent or failed), `A|B` union.
-- `"..."` literal. `x=y` defines or sets x; it never means "is a kind of", "matches" or "counts against": write those in words. `A->B` outside a signature means A becomes B.
+- `"..."` literal. `x=y` defines or sets x; it never means "is a kind of", "matches" or "counts against": write those in words. `A->B` outside a signature: A leads to B, which is its result, consequence or next state. `B because A` says the same with the effect first.
 - `f@a`: f lives in, or is used at, a. `A=>B,C,!D`: B and C use A; D does not.
 - `fail->X`: on failure, X. These chain: `a fail->b fail->c`. `drop if C`: discarded when C.
 - `split{chars} keep C`: a tokenizer, its separators (` ` is a space), and the test a token must pass to be kept.
@@ -64,7 +66,7 @@ Message kinds: what each carries, in this order
 - `review`: `verdict:`, then one `f[grade]:` per finding with `@site` and `fix:`.
 - `ask`: `Q:` lines, each answerable on its own, and `ctx:` the reader needs to answer.
 - `answer`: `A re:` and the answer first, then `ev:`.
-- `decide` (a decision that belongs to someone else): `need:WHO decide`, the options as `X|Y`, `rec:` with `why:`, and what happens until they decide.
+- `decide` (a decision that belongs to someone else): `need:WHO decide`, the options under `opt:`, each with what it leads to, `rec:` with `why:`, and what happens until they decide.
 - `lesson`: `when:`, `do:`, `!do:`, `why:`, and the quote that prompted it.
 - `note` (kept for oneself or the session's notebook): any tags, shortest form.
 - `code` (an understanding of code): `#types`, `#walk`, behaviour, `cfg`, `#D`, `chg`, by the writer rules below.
@@ -73,8 +75,8 @@ Writer rules
 1. Use it for any message or note. When a person needs to read one, translate it into plain prose for them: every item, numbers, ids and quotes exact, nothing added.
 2. First line: kind and `re:`. Then the item that changes what the reader does: a `need:`, a `blk:`, a `find:` effect or a `verdict:`.
 3. Every fact keeps its number, unit, id and source. Mark what was not checked `(inf)`. Never round away a count or drop an id to save space.
-4. Quote people word for word with who and when. Their words outrank a summary of them.
-5. Write facts, not sentences: no articles, no linking words, no repeated subject, no "the", "which", "so that", "in order to". `x->y` for "x leads to y", `;` between facts, `|` between alternatives. No spaces around `=|&>:`. Several items of one kind go in one block under the tag alone, never with the tag repeated on each line.
+4. Quote people word for word with who and when. Their words outrank a summary of them. A request, claim or decision passed on from someone else keeps who it came from: `(from WHO)`.
+5. Write facts, not sentences: no articles, no repeated subject, no "the", "which", "in order to". A linking word that carries a cause or a result ("because", "as a result", "so", "which lets") is a fact itself: write `x->y` ("x leads to y") or `y because x`, never a bare `;`; a purpose goes in `why:`. `;` between facts with no link, `|` between alternatives. No spaces around `=|&>:`. Several items of one kind go in one block under the tag alone, never with the tag repeated on each line.
 6. Add nothing the source does not say, and leave nothing out. A step, constraint or reason that is not written down is not in the message.
 7. One item per line; group items of a kind together, in the order the kind lists.
 8. `code` messages: `#types` with every union arm and `@file`, and every `inj` record with its fields; functions with parameters, defaults, return, `@file`, outputs and exit codes; the full `cmd {}` list; every external call's `fail->` chain; tokenizers as `split{}` and `keep` with a surprising `ex:`; `#walk` with base, step, drops and the full `sort`; shared helpers as `name@file=>` every consumer and each `!` non-consumer; tunable numbers as `K`; `(+S)` marks; one `chg` per likely change, each site read and forced as the `chg` rule says, and each quiet fallback written `else->`.
