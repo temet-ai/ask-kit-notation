@@ -70,8 +70,9 @@ person the translation, not the notation.
   leave alone.
 - Every number, id, path and quote exactly as the sender had it.
 
-On real session mail, notes, thread entries and briefs rewritten in it, a fresh Claude with only the codebook read back
-0.97 to 1.0 of the sender's claims, with no contradictions.
+On six real session mails, notes, thread entries and briefs rewritten in v22, a fresh Claude with only the codebook
+read back every one of the sender's claims (fidelity 1.0 on all six), with no contradictions; so did seven short
+messages about code that need `chg add`, `chg change`, `first:`, a comparison and a cause.
 
 This skill and its codebook are v22 (10 Dec 2026). v22 gives a cause or result one form (`->` or `because`, never a bare
 `;`), a passed-on request its source (`(from WHO)`) and an open option its consequence (`opt:X->Y`), from the claims the

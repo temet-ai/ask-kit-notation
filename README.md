@@ -129,7 +129,12 @@ reference a reader resolves from the file's top; v21 makes a `chg` line name its
 audit (`research/notation_language_audit.md`). The readability section changed once, for `>`. The checks above are tools in this kit, not rules of the language. On the six real messages
 of the v19 run, rewritten with v21 by the same script, the round trip read back 0.86 to 1.0 (four at 1.0), all six past
 the bar with no contradiction, against 0.97 to 1.0 under v19; none of them used a form v20 or v21 changed
-(`results/notation-v21/`).
+(`results/notation-v21/`). The four claims lost there were links and sources the codebook had no form for, and v22 gives
+them one: a cause or result is `x->y` or `y because x`, never a bare `;`; a passed-on request ends `(from WHO)`; an
+open option is `opt:X->Y` (12,733 characters). With v22 the six read back at 1.0, the four lost claims included, and
+seven short messages written from the language audit's failure cases, which need `chg add`, `chg change`, `first:`, a
+comparison and a cause, read back at 1.0 with each form in the sender's meaning; one run each
+(`results/notation-v22/`).
 
 ## Files
 
