@@ -1,2 +1,16 @@
 node_modules/
+coverage/
 bench/results/
+results/
+runs/
+private/
+sessions/
+.env
+.env.*
+*.env
+*.log
+*.err
+*.jsonl
+*.pem
+*.key
+.DS_Store
